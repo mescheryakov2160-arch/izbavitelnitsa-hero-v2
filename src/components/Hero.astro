@@ -1,0 +1,537 @@
+---
+import SmartImage from '@/components/SmartImage.astro';
+import bgSky from '@/assets/images/hero/layer-1.webp';
+import obraz from '@/assets/images/hero/hero-obraz.png';
+import cardOrnament from '@/assets/images/hero/card-ornament.webp';
+
+const hierarchyItems = [
+  {
+    top: 'Русская Православная Церковь',
+    sub: 'Московский Патриархат',
+    href: 'http://patriarchia.ru',
+  },
+  {
+    top: 'Ростовская-на-Дону епархия',
+    sub: 'Донская митрополия',
+    href: 'https://rostoveparhia.ru',
+  },
+  {
+    top: 'Северо-Западное благочиние',
+    sub: 'г. Ростов-на-Дону',
+    href: 'https://szblag.ru',
+  },
+];
+
+
+const quickCards = [
+  {
+    title: 'Расписание богослужений',
+    subtitle: 'Актуальное расписание служб',
+    btnLabel: 'Смотреть',
+    href: '/parish/raspisanie-bogosluzheniy',
+    accent: false,
+  },
+  {
+    title: 'Православный календарь',
+    subtitle: 'Праздники, посты и чтения дня',
+    btnLabel: 'Смотреть',
+    href: '/calendar',
+    accent: false,
+  },
+  {
+    title: 'Икона «Избавительница»',
+    subtitle: 'История иконы и акафист',
+    btnLabel: 'Смотреть',
+    href: '/parish/istoriya-ikony',
+    accent: false,
+  },
+  {
+    title: 'Помощь храму',
+    subtitle: 'Пожертвования и реквизиты',
+    btnLabel: 'Помочь',
+    href: '/help',
+    accent: true,
+  },
+];
+---
+
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <SmartImage src={bgSky} alt="" width={1920} loading="eager" class="hero__bg-img" />
+  </div>
+
+  <div class="container hero__inner">
+    <!-- Основной экран: слева (иерархия + заголовок + 3 стеклянные плашки), справа — икона -->
+    <div class="hero-main">
+      <div class="hero-main__left">
+        <!-- Верхняя иерархическая плашка в левой колонке -->
+        <ul role="list" class="hero-hierarchy">
+          {hierarchyItems.map((item) => (
+            <li class="hero-hierarchy__item">
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-hierarchy__link"
+              >
+                <span class="hero-hierarchy__top">{item.top}</span>
+                <span class="hero-hierarchy__sub">{item.sub}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+
+        <h1 class="hero-title">
+          Храм иконы <br class="mobile-break" />Божией Матери <span>«ИЗБАВИТЕЛЬНИЦА»</span>
+        </h1>
+
+
+        <div class="glass-grid">
+          <div class="glass-card">
+            <span class="glass-card__label">Ждём Вас ежедневно</span>
+            <strong class="glass-card__value">с 08:00 до 18:00</strong>
+          </div>
+
+          <div class="glass-card">
+            <span class="glass-card__label">г. Ростов-на-Дону</span>
+            <strong class="glass-card__value">ул. Мечникова, 43А</strong>
+          </div>
+
+          <div class="glass-card">
+            <a href="tel:+79034010312" class="glass-card__link">+7 (903) 401-03-12</a>
+            <a href="mailto:izbavitelnica@bk.ru" class="glass-card__sublink">izbavitelnica@bk.ru</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-main__right">
+        <SmartImage
+          src={obraz}
+          alt="Икона Божией Матери «Избавительница»"
+          width={440}
+          loading="eager"
+          class="hero-obraz"
+        />
+      </div>
+    </div>
+
+    <!-- 4 карточки быстрого перехода внизу -->
+    <div class="hero-cards" style={`--card-bg: url('${cardOrnament.src}')`}>
+      {quickCards.map((card) => (
+        <article class="quick-card">
+          <h2 class="quick-card__title">{card.title}</h2>
+          <a href={card.href} class="quick-card__btn">
+            {card.btnLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+
+  </div>
+
+</section>
+
+<style lang="scss">
+  // .hero {
+  //   position: relative;
+  //   color: #ffffff;
+  //   padding-top: fluid(20, 32);
+  //   padding-bottom: fluid(56, 84);
+  //   overflow: hidden;
+
+  //   &__bg {
+  //     position: absolute;
+  //     inset: 0;
+  //     z-index: 0;
+  //   }
+
+  //   &__bg :global(.hero__bg-img) {
+  //     width: 100%;
+  //     height: 100%;
+  //     object-fit: cover;
+  //   }
+
+  //   &__inner {
+  //     position: relative;
+  //     z-index: 2;
+  //   }
+
+  //   &__wave {
+  //     position: absolute;
+  //     inset-inline: 0;
+  //     bottom: -1px;
+  //     height: fluid(28, 52);
+  //     z-index: 2;
+  //     pointer-events: none;
+
+  //     svg {
+  //       display: block;
+  //       width: 100%;
+  //       height: 100%;
+  //     }
+  //   }
+  // }
+    .hero {
+    position: relative;
+    color: #ffffff;
+    padding-top: fluid(20, 32);
+    padding-bottom: fluid(24, 36);
+    overflow: hidden;
+
+    &__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+
+      // Плавное растворение фона в основной фон сайта до середины нижних карточек
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: fluid(110, 160);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0) 0%,
+          var(--color-light, #ffffff) 82%
+        );
+      }
+    }
+
+    &__bg :global(.hero__bg-img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    &__inner {
+      position: relative;
+      z-index: 2;
+    }
+  }
+
+     /* Основной блок: левая колонка и правая (икона) равны по высоте */
+    .hero-main {
+    display: grid;
+    grid-template-columns: 1.45fr 0.75fr;
+    align-items: stretch;
+    gap: fluid(16, 40);
+    margin-bottom: fluid(20, 44);
+
+    @include tablet {
+      grid-template-columns: minmax(0, 1fr);
+      gap: rem(16);
+      margin-bottom: rem(20);
+      text-align: center;
+    }
+
+    &__left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    &__right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    &__right :global(.hero-obraz) {
+      display: block;
+      max-height: fluid(240, 440);
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.45));
+    }
+  }
+
+
+  /* Верхняя иерархическая плашка внутри левой колонки */
+    /* Верхняя иерархическая плашка без фоновой рамки */
+  .hero-hierarchy {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: rem(10);
+    margin: 0 0 fluid(10, 18);
+    padding: rem(4) 0;
+    list-style: none;
+    text-align: center;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: rem(2);
+      margin-bottom: rem(6);
+      padding: rem(2) 0;
+    }
+
+    &__item {
+      display: flex;
+
+      @include mobile {
+        &:nth-child(3) {
+          display: none;
+        }
+      }
+    }
+
+    &__link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: rem(2);
+      width: 100%;
+      padding: rem(4) rem(8);
+      border-radius: rem(10);
+      text-decoration: none;
+      transition: background-color $transition-fast, transform $transition-fast;
+
+      @include mobile {
+        padding: rem(2) rem(4);
+      }
+
+      @include hover {
+        background-color: rgba(255, 255, 255, 0.12);
+        transform: translateY(-1px);
+
+        .hero-hierarchy__top,
+        .hero-hierarchy__sub {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+
+    &__top,
+    &__sub {
+      font-family: var(--font-heading);
+      font-size: fluid(12, 14);
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      transition: color $transition-fast;
+    }
+
+    &__sub {
+      @include mobile {
+        display: none;
+      }
+    }
+  }
+
+
+  .mobile-break {
+    display: none;
+
+    @include mobile {
+      display: inline;
+    }
+  }
+
+  .hero-title {
+    margin: 0;
+    padding-block: rem(8);
+    font-family: 'Monomakh', var(--font-heading), serif;
+    font-size: clamp(1.35rem, 4.8vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.18;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+
+    span {
+      display: block;
+      margin-top: rem(4);
+      // На 320px 6.6vw ≈ 21px — слово «ИЗБАВИТЕЛЬНИЦА» помещается целиком без обрезки
+      font-size: clamp(1.3rem, 6.6vw, 3.85rem);
+      color: #f3d78b;
+      letter-spacing: 0.02em;
+    }
+  }
+
+
+
+    /* 3 плашки матового стекла по ширине контента с максимальным отступом между ними */
+  .glass-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: rem(12);
+
+    @include mobile {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: rem(8);
+    }
+  }
+
+  .glass-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 0 1 auto;
+    gap: rem(4);
+    padding: rem(14) rem(18);
+    background: rgba(255, 255, 255, 0.76);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(189, 162, 93, 0.8);
+    border-radius: rem(16);
+    box-shadow: 0 8px 24px rgba(15, 29, 46, 0.16);
+    color: #1E3A5F;
+
+    @include mobile {
+      padding: rem(10) rem(8);
+      border-radius: rem(12);
+      text-align: center;
+
+      &:first-child {
+        display: none;
+      }
+    }
+
+    &__label {
+      font-size: rem(12.5);
+      font-weight: 500;
+      color: var(--color-text, #1E3A5F);
+      opacity: 0.88;
+      white-space: nowrap;
+
+      @include mobile {
+        font-size: rem(11.5);
+        white-space: normal;
+      }
+    }
+
+    &__value,
+    &__link {
+      font-size: fluid(14.5, 16);
+      font-weight: 700;
+      color: var(--color-text, #1E3A5F);
+      text-decoration: none;
+      white-space: nowrap;
+
+      @include mobile {
+        font-size: rem(12.5);
+        white-space: normal;
+      }
+    }
+
+    &__link {
+      transition: color $transition-fast;
+
+      @include hover {
+        color: #8b1e24;
+      }
+    }
+
+    &__sublink {
+      font-size: rem(13.5);
+      font-weight: 600;
+      color: var(--color-text, #1E3A5F);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color $transition-fast;
+
+      @include mobile {
+        font-size: rem(11.5);
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      @include hover {
+        color: #8b1e24;
+        text-decoration: underline;
+      }
+    }
+  }
+
+
+
+
+    /* 4 карточки быстрого перехода с орнаментальным фоном */
+  .hero-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: fluid(12, 20);
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-inline: fluid(12, 24);
+    }
+
+    @include mobile-s {
+      grid-template-columns: 1fr;
+      max-width: rem(340);
+      width: 100%;
+      margin-inline: auto;
+      padding-inline: rem(12);
+    }
+  }
+
+  .quick-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    gap: rem(10);
+    // Компактная высота с сохранением видимости верхнего и нижнего золотых узоров
+    padding: fluid(32, 42) fluid(14, 18);
+    background-color: #7c1317;
+    background-image: var(--card-bg);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    color: #ffffff;
+    border: 1px solid #bda25d;
+    border-radius: rem(14);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    transition: transform $transition-fast, box-shadow $transition-fast;
+
+    @include hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    &__title {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: fluid(15.5, 17.5);
+      font-weight: 600;
+      line-height: 1.25;
+      color: #f6e2a6;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    &__btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: rem(32);
+      padding: rem(5) rem(18);
+      font-size: rem(13);
+      font-weight: 700;
+      color: #1c2b3a;
+      background: linear-gradient(180deg, #f7e6b2 0%, #d4af53 100%);
+      border: 1px solid #fff3cf;
+      border-radius: rem(999);
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      transition: filter $transition-fast, transform $transition-fast;
+
+      @include hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+    }
+  }
+
+
+</style>
+
